@@ -1,0 +1,1 @@
+Reduced version of the OpenTitan, contains Ibex core, basic peripherals from both ECOS and OpenTitan and OTBN, all interconnected by TL-UL. For correct parsing firstly packages should be read, then other .sv files and SYNTHESIS should be declared.
