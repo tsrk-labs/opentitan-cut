@@ -1,7 +1,7 @@
 // Copyright ot-ics55 contributors.
 // SPDX-License-Identifier: Apache-2.0
 //
-// trng_edn: the user's TRNG_small core (mini_trng_core_wo_debug, 512-bit
+// trng_edn: the TRNG_small core (mini_trng_core_wo_debug, 512-bit
 // words, SP 800-90B repetition count test) behind
 //   * NumEndpoints EDN-protocol endpoints (edn_pkg::edn_req_t/edn_rsp_t, the
 //     interface OTBN and rv_core_ibex use towards OpenTitan's EDN), and

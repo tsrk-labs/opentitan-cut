@@ -1,8 +1,7 @@
 // ICS55 two-flop synchroniser: prim_generic's, plus a delay cell between the two flops.
 //
-// With nothing between the flops, data can arrive before the second flop's hold time, and ECC's
-// hold repair skips some of these nets (uart -0.020 ns, OTBN -0.026 ns, docs/MIGRATION_LESSONS.md
-// §9). The delay comes off the metastability settling time, a few tenths of a ns out of a cycle.
+// With nothing between the flops, data can arrive before the second flop's hold time, and
+// automatic hold repair may skip these nets. The delay comes off the metastability settling time, a few tenths of a ns out of a cycle.
 // Synthesis only: simulation uses prim_generic, which models CDC delay.
 module prim_flop_2sync #(
   parameter int               Width      = 16,

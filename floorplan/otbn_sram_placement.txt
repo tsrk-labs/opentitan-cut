@@ -1,0 +1,9 @@
+# OTBN hard block, 1300 x 1300 um: SRAM placement that routed without violations (um,
+# lower-left corner; all SRAM pins face the core area). Instance names are inside otbn_macro.
+# instance  macro  x  y  orientation
+u_otbn.u_imem.u_prim_ram_1p_adv.gen_ram_inst[0].u_mem.gen_otbn_imem.gen_bank[0].u_mem ics55_ecos_sram_2048x39_m4_ww 11.92 1007.41 R0
+u_otbn.u_imem.u_prim_ram_1p_adv.gen_ram_inst[0].u_mem.gen_otbn_imem.gen_bank[1].u_mem ics55_ecos_sram_2048x39_m4_ww 223.92 1007.41 R0
+u_otbn.u_dmem.u_prim_ram_1p_adv.gen_ram_inst[0].u_mem.gen_otbn_dmem.gen_slice[0].u_mem ics55_ecos_sram_1024x80_m4_vt2 435.92 1137.41 R0
+u_otbn.u_dmem.u_prim_ram_1p_adv.gen_ram_inst[0].u_mem.gen_otbn_dmem.gen_slice[1].u_mem ics55_ecos_sram_1024x80_m4_vt2 819.92 1137.41 R0
+u_otbn.u_dmem.u_prim_ram_1p_adv.gen_ram_inst[0].u_mem.gen_otbn_dmem.gen_slice[2].u_mem ics55_ecos_sram_1024x80_m4_vt2 436.06 8.05 R180
+u_otbn.u_dmem.u_prim_ram_1p_adv.gen_ram_inst[0].u_mem.gen_otbn_dmem.gen_slice[3].u_mem ics55_ecos_sram_1024x80_m4_vt2 820.06 8.05 R180

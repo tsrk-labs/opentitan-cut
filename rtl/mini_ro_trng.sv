@@ -2,12 +2,11 @@
 // SPDX-License-Identifier: Apache-2.0
 //
 // ICS55 replacement for TRNG_small's mini_ro_trng (same module name and
-// ports, see vendor/README.md).
+// ports).
 //
 // Silicon: NUM_RO free-running rings, each a NAND2 (enable) plus an even
 // number of inverters, built from directly instantiated ICS55 cells with
-// `keep` so synthesis cannot collapse them (Phase 0 flow/ro_probe: the loops
-// survive Yosys, P&R, STA (one disabled arc per ring), LVS and DRC). Ring
+// `keep` so synthesis cannot collapse them. Ring
 // lengths follow the original prime list {3,3,3,5,7,11,13} stages.
 //
 // Simulation (VERILATOR): combinational loops do not oscillate, so each ring
@@ -16,8 +15,7 @@
 // the entropy of the real rings.
 //
 // Xilinx FPGA (ICS55_XILINX, Vivado build only): the same rings from LUT1
-// inverters and a LUT2 NAND, DONT_TOUCH, as in ~/Projects/PUF and the
-// original TRNG_small FPGA core. The XDC sets ALLOW_COMBINATORIAL_LOOPS on
+// inverters and a LUT2 NAND, DONT_TOUCH. The XDC sets ALLOW_COMBINATORIAL_LOOPS on
 // the ring nets.
 
 module mini_ro_trng #(

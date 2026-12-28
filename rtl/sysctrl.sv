@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 //
 // sysctrl: the small system-control block that replaces OpenTitan's
-// rstmgr/pwrmgr/otp_ctrl/alert_handler in top_ics55 (docs/arch_spec.md §5).
+// rstmgr/pwrmgr/otp_ctrl/alert_handler in top_ics55.
 //
 //  * Resets: rst_por_no = pad reset, asynchronously asserted, synchronously
 //    released. rst_sys_no = rst_por_no AND NOT rv_dm's ndmreset request
@@ -12,7 +12,7 @@
 //  * One prim_alert_receiver per alert source; sticky W1C status bits. No
 //    escalation.
 //  * Registers: CHIP_ID, SCRATCH, BOOT_MODE, ALERT_STATUS, ALERT_INTEG,
-//    RESET_INFO (docs/arch_spec.md §5; C offsets in sw/include/sysctrl_regs.h).
+//    RESET_INFO (C offsets in sw/include/top_ics55.h).
 
 module sysctrl
   import tlul_pkg::*;

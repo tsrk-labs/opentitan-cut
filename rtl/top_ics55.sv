@@ -1,9 +1,8 @@
 // Copyright ot-ics55 contributors.
 // SPDX-License-Identifier: Apache-2.0
 //
-// top_ics55: minimal CHERIoT OpenTitan-derived SoC core (docs/arch_spec.md,
-// docs/plan_top_ics55.md). Hand-written top: tlgen crossbar (hw/top_ics55/ip/
-// xbar_main) and ipgen rv_plic / rv_core_ibex (hw/top_ics55/ip_autogen).
+// top_ics55: minimal CHERIoT OpenTitan-derived SoC core (doc/chip_overview.md).
+// Hand-written top: tlgen crossbar (xbar_main) and ipgen rv_plic / rv_core_ibex.
 //
 // One clock (clk_i), one pad reset (rst_ni). Resets from sysctrl:
 //   rst_por: sysctrl, JTAG DTM, rv_dm debug-module core (rst_lc_ni)
@@ -13,8 +12,13 @@
 module top_ics55 #(
   // Simulation/FPGA only: boot ROM contents (prim_generic/prim_xilinx $readmemh).
   parameter RomInitFile = "",
-  // 0: OTBN left out (FPGA build); its TL-UL window answers with errors.
+  // 0: OTBN left out; its TL-UL window answers with errors. The define ICS55_NO_OTBN selects
+  // this for a whole build, which then needs none of the otbn*.sv files.
+`ifdef ICS55_NO_OTBN
+  parameter bit EnableOtbn = 1'b0,
+`else
   parameter bit EnableOtbn = 1'b1,
+`endif
   // JTAG DTM front end: 0 = pin TAP (jtag_* ports), 1 = Xilinx BSCANE2 user
   // chains USER3 (DTMCS) / USER4 (DMI); the jtag_* inputs are then unused.
   parameter bit JtagBscan = 1'b0
@@ -382,6 +386,7 @@ module top_ics55 #(
   /////////////
 
   if (EnableOtbn) begin : gen_otbn
+`ifndef ICS55_NO_OTBN
     otbn_macro u_otbn (
       .clk_i,
       .rst_ni        (rst_sys_n),
@@ -397,6 +402,7 @@ module top_ics55 #(
       .otbn_otp_key_o(otbn_otp_key_req),
       .otbn_otp_key_i(otbn_otp_key_rsp)
     );
+`endif
   end else begin : gen_no_otbn
     tlul_err_resp u_otbn_err (
       .clk_i,

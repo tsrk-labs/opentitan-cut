@@ -1,0 +1,7 @@
+`verilator_config
+// Fast simulation builds use --no-public-flat-rw (cocotb's runner otherwise
+// makes every signal VPI-visible, which blocks most Verilator optimisation).
+// Only the test-bench modules stay accessible to cocotb.
+public_flat_rw -module "*_tb" -var "*"
+// PSRAM model mode registers (sim/psram mode_registers test).
+public_flat_rw -module "psram_opi_model" -var "mr*"
